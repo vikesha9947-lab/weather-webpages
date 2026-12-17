@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherVerse | Weather Intelligence</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- 3D Earth -->
+    <script src="https://unpkg.com/globe.gl"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">🌐</div>
+        <div>
+            <h2>METEO<span>.</span></h2>
+            <small>WEATHER INTELLIGENCE</small>
+        </div>
+    </div>
+
+    <div class="top-search">
+        <span>⌕</span>
+        <input id="cityInput" type="text"
+               placeholder="Search city or country..." value="Erode">
+        <button id="searchBtn">SEARCH</button>
+    </div>
+
+    <div class="top-right">
+        <span class="live"><i></i> LIVE SYSTEM</span>
+        <div class="profile">V</div>
+    </div>
+</header>
+
+<!-- REALISTIC WEATHER BACKGROUND -->
+<div class="weather-scene" id="weatherScene">
+
+    <div class="scene-image"></div>
+
+    <div class="scene-sun"></div>
+    <div class="scene-clouds"></div>
+    <div class="scene-rain"></div>
+    <div class="scene-snow"></div>
+    <div class="scene-lightning"></div>
+    <div class="scene-fog"></div>
+
+    <div class="scene-overlay"></div>
+
+</div>
+
+
+<div class="climate-background" id="climateBackground">
+    <div class="climate-glow"></div>
+    <div class="cloud-layer"></div>
+    <div class="rain-layer"></div>
+    <div class="snow-layer"></div>
+    <div class="lightning-layer"></div>
+    <div class="sun-layer"></div>
+    <div class="fog-layer"></div>
+</div>
+
+
+<div class="main-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="side-title">MAIN MENU</div>
+
+        <div class="menu-item active">◈ &nbsp; Overview</div>
+        <div class="menu-item">◉ &nbsp; Live Weather</div>
+        <div class="menu-item">⌖ &nbsp; Radar Explorer</div>
+        <div class="menu-item">◷ &nbsp; Forecast</div>
+        <div class="menu-item">⚡ &nbsp; Storm Tracker</div>
+
+        <div class="side-title">WEATHER LAYERS</div>
+
+        <label class="layer">
+            <input type="checkbox" id="rainLayer" checked>
+            <span>🌧️ Rainfall</span>
+        </label>
+
+        <label class="layer">
+            <input type="checkbox" id="sunLayer" checked>
+            <span>☀️ Temperature</span>
+        </label>
+
+        <label class="layer">
+            <input type="checkbox" id="cloudLayer" checked>
+            <span>☁️ Weather markers</span>
+        </label>
+
+        <div class="side-title">GLOBAL STATUS</div>
+
+        <div class="global-stat">
+            <span>Active locations</span>
+            <strong id="locationCount">0</strong>
+        </div>
+
+        <div class="global-stat">
+            <span>Weather updates</span>
+            <strong>LIVE</strong>
+        </div>
+
+        <div class="global-stat">
+            <span>Data provider</span>
+            <strong>Open-Meteo</strong>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="connection-dot"></div>
+            All systems operational
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">GLOBAL CLIMATE MONITORING SYSTEM</p>
+                <h1>Next-Generation <span>Weather Intelligence</span></h1>
+                <p class="subheading">
+                    Real-time weather monitoring, geographical exploration
+                    and atmospheric intelligence.
+                </p>
+            </div>
+            <div class="date-box">
+                <span>LOCAL DATE</span>
+                <strong id="currentDate">--</strong>
+            </div>
+        </section>
+
+        <!-- TOP ANALYTICS -->
+        <section class="analytics">
+
+            <div class="analytic-card">
+                <div class="analytic-icon blue">🌍</div>
+                <div>
+                    <small>GLOBAL LOCATIONS</small>
+                    <h2 id="globalLocations">--</h2>
+                    <p>Weather monitoring points</p>
+                </div>
+            </div>
+
+            <div class="analytic-card">
+                <div class="analytic-icon green">🌡️</div>
+                <div>
+                    <small>SELECTED TEMPERATURE</small>
+                    <h2 id="topTemperature">--°C</h2>
+                    <p>Current temperature</p>
+                </div>
+            </div>
+
+            <div class="analytic-card">
+                <div class="analytic-icon purple">💧</div>
+                <div>
+                    <small>HUMIDITY</small>
+                    <h2 id="topHumidity">--%</h2>
+                    <p>Relative humidity</p>
+                </div>
+            </div>
+
+            <div class="analytic-card">
+                <div class="analytic-icon orange">🌬️</div>
+                <div>
+                    <small>WIND SPEED</small>
+                    <h2 id="topWind">--</h2>
+                    <p>km/h</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- EARTH AND WEATHER PANEL -->
+        <section class="visual-grid">
+
+            <div class="earth-card">
+
+                <div class="card-heading">
+                    <div>
+                        <p class="eyebrow">PLANETARY OBSERVATION</p>
+                        <h2>Global Weather Map</h2>
+                    </div>
+                    <span class="live-label"><i></i> LIVE VIEW</span>
+                </div>
+
+                <div id="globeViz"></div>
+
+                <div class="earth-controls">
+                    <button id="rotateBtn">⟳ Rotation</button>
+                    <button id="zoomIn">＋</button>
+                    <button id="zoomOut">－</button>
+                    <button id="resetBtn">⌖ Reset</button>
+                </div>
+
+                <div class="legend">
+                    <span><i class="sun-dot"></i> Sunny</span>
+                    <span><i class="rain-dot"></i> Rain</span>
+                    <span><i class="cloud-dot"></i> Cloudy</span>
+                    <span><i class="storm-dot"></i> Storm</span>
+                    <span><i class="snow-dot"></i> Snow</span>
+                </div>
+
+                <p class="map-note">
+                    Drag to rotate · Scroll to zoom · Select a weather marker
+                </p>
+
+            </div>
+
+            <!-- RIGHT WEATHER PANEL -->
+            <div class="weather-card">
+
+                <div class="card-heading">
+                    <div>
+                        <p class="eyebrow">CURRENT CONDITIONS</p>
+                        <h2 id="cityName">Erode, India</h2>
+                    </div>
+                    <span class="location-symbol">⌖</span>
+                </div>
+
+                <div class="current-weather">
+                    <div>
+                        <h1 id="temperature">--°</h1>
+                        <p id="condition">Loading weather...</p>
+                        <small id="feels">Feels like --°C</small>
+                    </div>
+                    <div id="weatherIcon" class="weather-icon">🌤️</div>
+                </div>
+
+                <div class="weather-details">
+
+                    <div class="detail">
+                        <span>💧 Humidity</span>
+                        <strong id="humidity">--%</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>🌬️ Wind</span>
+                        <strong id="wind">-- km/h</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>🌧️ Rainfall</span>
+                        <strong id="rain">-- mm</strong>
+                    </div>
+
+                    <div class="detail">
+                        <span>🌡️ Pressure</span>
+                        <strong id="pressure">-- hPa</strong>
+                    </div>
+
+                </div>
+
+                <div class="season-info">
+                    <p class="eyebrow">SEASONAL INFORMATION</p>
+                    <h3 id="season">Detecting season...</h3>
+                    <p id="seasonDescription">Loading regional conditions...</p>
+                </div>
+
+                <div class="coordinates">
+                    <span>LATITUDE <strong id="latitude">--</strong></span>
+                    <span>LONGITUDE <strong id="longitude">--</strong></span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- LOWER PANELS -->
+        <section class="bottom-grid">
+
+            <div class="forecast-card">
+                <div class="card-heading">
+                    <div>
+                        <p class="eyebrow">WEATHER PREDICTION</p>
+                        <h2>5-Day Forecast</h2>
+                    </div>
+                </div>
+
+                <div id="forecast" class="forecast-list">
+                    Loading forecast...
+                </div>
+            </div>
+
+            <div class="timeline-card">
+                <div class="card-heading">
+                    <div>
+                        <p class="eyebrow">ATMOSPHERIC CONDITIONS</p>
+                        <h2>Weather Insights</h2>
+                    </div>
+                </div>
+
+                <div class="insight">
+                    <div class="insight-label">
+                        <span>🌧️ Precipitation</span>
+                        <strong id="rainInsight">-- mm</strong>
+                    </div>
+                    <div class="progress">
+                        <div id="rainBar"></div>
+                    </div>
+                </div>
+
+                <div class="insight">
+                    <div class="insight-label">
+                        <span>💧 Humidity</span>
+                        <strong id="humidityInsight">--%</strong>
+                    </div>
+                    <div class="progress">
+                        <div id="humidityBar"></div>
+                    </div>
+                </div>
+
+                <div class="insight">
+                    <div class="insight-label">
+                        <span>🌬️ Wind intensity</span>
+                        <strong id="windInsight">-- km/h</strong>
+                    </div>
+                    <div class="progress">
+                        <div id="windBar"></div>
+                    </div>
+                </div>
+
+                <div class="system-message" id="systemMessage">
+                    Waiting for weather data...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<footer>
+    WEATHERVERSE © 2026
+    <span>POWERED BY OPEN-METEO · GLOBAL WEATHER INTELLIGENCE</span>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
